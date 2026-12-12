@@ -23,7 +23,7 @@ def randoms():
     random_color =  random.choice(colors)
     print(f'выпал цвет: {random_color}')
     window.config(background=random_color)
-
+    frame_buttons.config(background=random_color)
 
 
 label = tk.Label(window, text='random project')
@@ -44,22 +44,25 @@ text_label = tk.Label(window, text='Текст',
                     width=20)
 text_label.pack()
 
-text_button = tk.Button(window, text='нажать',
+frame_buttons = tk.Frame(window, background="#000000", padx=2, pady=2)
+frame_buttons.pack(pady=10)
+
+text_button = tk.Button(frame_buttons, text='нажать',
                         background="#645A93",
                         font=('Times new roman', 20, 'bold'),
                         padx=20,
                         pady=10,
                         command=click)
-text_button.pack(pady=10)
+text_button.pack(side=tk.LEFT, pady=10)
 
 
-kill_button = tk.Button(window, text='сбросить',
+kill_button = tk.Button(frame_buttons, text='сбросить',
                         background='#645A93',
                         font=('Times new roman', 20, 'bold'),
                         padx=10,
                         pady=10,
                         command=empty)
-kill_button.pack()
+kill_button.pack(side=tk.RIGHT, pady=10)
 
 number_label = tk.Label(window, text='Рандомное число',
                     foreground='white',
